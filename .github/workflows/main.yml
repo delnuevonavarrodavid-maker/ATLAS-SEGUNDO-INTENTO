@@ -22,7 +22,7 @@ jobs:
       - run: |
           python3 - << 'EOF'
           import zipfile, os
-          with zipfile.ZipFile('atlas-despoblacion-rural.zip') as z:
+          with zipfile.ZipFile('atlas-despoblacion-rural-2.zip') as z:
               for name in z.namelist():
                   dest = name.replace('\\', '/')
                   if dest.endswith('/'):
