@@ -19,7 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o atlas-despoblacion-rural.zip
+      - run: |
+          python3 - << 'EOF'
+          import zipfile, os
+          with zipfile.ZipFile('atlas-despoblacion-rural.zip') as z:
+              for name in z.namelist():
+                  dest = name.replace('\\', '/')
+                  if dest.endswith('/'):
+                      continue
+                  parent = os.path.dirname(dest)
+                  if parent:
+                      os.makedirs(parent, exist_ok=True)
+                  with open(dest, 'wb') as f:
+                      f.write(z.read(name))
+          EOF
       - uses: actions/setup-node@v4
         with:
           node-version: 22
